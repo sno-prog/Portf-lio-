@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>0xZ1qu31r4f31a ── ACCESS TERMINAL</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#000;
+      color:#0f0;
+      font-family:'Courier New', Courier, monospace;
+      overflow:hidden;
+      height:100vh;
+      image-rendering:pixelated;
+    }
+
+    /* === Tela de Splash / Login Screen === */
+    #splash {
+      position:fixed;
+      inset:0;
+      background:#000;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      z-index:999;
+      transition:opacity 1.5s ease;
+    }
+    #splash.hidden { opacity:0; pointer-events:none; }
+
+    .welcome {
+      font-size:4.2rem;
+      text-shadow:0 0 10px #0f0, 0 0 25px #0f0, 0 0 40px #0a0;
+      letter-spacing:6px;
+      animation:glitch 3s infinite;
+      margin-bottom:80px;
+      text-align:center;
+      line-height:1.1;
+    }
+
+    .enter-btn {
+      padding:20px 80px;
+      font-size:1.8rem;
+      background:transparent;
+      color:#0f0;
+      border:3px solid #0f0;
+      cursor:pointer;
+      transition:all .4s;
+      text-transform:uppercase;
+      letter-spacing:5px;
+      box-shadow:0 0 20px #0f0;
+    }
+    .enter-btn:hover {
+      background:#0f0;
+      color:#000;
+      box-shadow:0 0 40px #0f0, 0 0 80px #0f0;
+      transform:scale(1.08);
+    }
+
+    /* === Chuva Matrix === */
+    .matrix {
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:1;
+      overflow:hidden;
+    }
+    .matrix span {
+      position:absolute;
+      color:#0a0;
+      font-size:16px;
+      white-space:nowrap;
+      animation:fall linear infinite;
+      text-shadow:0 0 6px #0f0;
+      opacity:0.6;
+      will-change:transform;
+    }
+    @keyframes fall {
+      to { transform:translateY(110vh); }
+    }
+
+    /* === Conteúdo principal === */
+    #portfolio {
+      display:none;
+      position:relative;
+      z-index:10;
+      padding:40px 20px;
+      max-width:1200px;
+      margin:0 auto;
+      height:100vh;
+      overflow-y:auto;
+    }
+
+    h1 {
+      font-size:3.5rem;
+      text-align:center;
+      margin-bottom:30px;
+      text-shadow:0 0 15px #0f0, 0 0 30px #0a0;
+      letter-spacing:4px;
+    }
+
+    .projects {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(360px, 1fr));
+      gap:30px;
+      margin:40px 0;
+    }
+
+    .project-card {
+      background:rgba(0,15,0,0.75);
+      border:1px solid #0a0;
+      padding:28px;
+      border-radius:5px;
+      transition:all .35s;
+      backdrop-filter:blur(3px);
+    }
+    .project-card:hover {
+      border-color:#0f0;
+      box-shadow:0 0 30px rgba(0,255,0,0.35);
+      transform:translateY(-10px) scale(1.02);
+    }
+
+    .project-card h2 {
+      color:#0f0;
+      margin-bottom:14px;
+      font-size:1.7rem;
+      text-shadow:0 0 8px #0f0;
+    }
+
+    .project-card p {
+      color:#0c0;
+      line-height:1.55;
+      font-size:1.1rem;
+      margin-bottom:16px;
+    }
+
+    .tags {
+      margin-top:12px;
+    }
+    .tag {
+      background:#0a0;
+      color:#000;
+      padding:5px 14px;
+      margin:0 6px 8px 0;
+      border-radius:4px;
+      font-size:0.95rem;
+      display:inline-block;
+    }
+
+    footer {
+      text-align:center;
+      margin:80px 0 40px;
+      color:#040;
+      font-size:1rem;
+    }
+
+    /* Glitch animation */
+    @keyframes glitch {
+      0%,100% { text-shadow: 3px 0 #f0f, -3px 0 #0ff; }
+      10%     { text-shadow: -3px 0 #f0f, 3px 0 #0ff; }
+      20%     { text-shadow: 0 0 #f0f; }
+      30%     { text-shadow: 6px 0 #0f0, -6px 0 #f0f; }
+      40%     { text-shadow: -6px 0 #0ff; }
+      50%     { text-shadow: 4px 0 #f0f, -4px 0 #0ff; }
+    }
+
+    ::selection { background:#0f0; color:#000; }
+  </style>
+</head>
+<body>
+
+<div class="matrix" id="matrix"></div>
+
+<div id="splash">
+  <div class="welcome">BEM VINDO AO MEU PORTFÓLIO</div>
+  <button class="enter-btn" onclick="enter()">ENTER</button>
+</div>
+
+<div id="portfolio">
+  <h1>0xZ1qu31r4f31a  ──  CYBER / RED TEAM PORTFOLIO</h1>
+
+  <div class="projects">
+
+    <div class="project-card">
+      <h2>NeonWraith ── C2 Framework</h2>
+      <p>Framework de comando e controle stealth com comunicação DNS + HTTP/S + WebSocket fallback. Suporte a stageless payloads e evasão EDR.</p>
+      <div class="tags">
+        <span class="tag">Rust</span>
+        <span class="tag">C2</span>
+        <span class="tag">EDR Bypass</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <h2>ShadowLeak OSINT Aggregator</h2>
+      <p>Coletor passivo automatizado de leaks (Telegram, BreachForums, RaidForums mirrors, Pastebin dark pool). Exporta para Neo4j + Maltego.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Tor</span>
+        <span class="tag">Graph Analysis</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <h2>GlitchPhish ── Phishing Kit 2026</h2>
+      <p>Kit de phishing com Evilginx3 + página de captura estilo Windows 11 + MFA prompt bypass + geofencing fake.</p>
+      <div class="tags">
+        <span class="tag">Gophish</span>
+        <span class="tag">Evilginx</span>
+        <span class="tag">Social Engineering</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <h2>VoidCrypt ── Ransomware PoC</h2>
+      <p>Simulador educacional de ransomware (não malicioso). Criptografia ChaCha20 + tela de resgate glitch + anti-VM + anti-debug.</p>
+      <div class="tags">
+        <span class="tag">Go</span>
+        <span class="tag">Cryptography</span>
+        <span class="tag">Red Team</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <h2>DarkScan ── Exposed Asset Hunter</h2>
+      <p>Scanner de ativos expostos (Shodan + FOFA + ZoomEye + Censys) com dorks custom e priorização por criticidade CVSS.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Threat Hunting</span>
+        <span class="tag">Recon</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    ACCESS GRANTED ── CLEARANCE LEVEL: 0x1337<br>
+    2025–2026 © Ziqueirafeia ── ALL 0-days RESERVED
+  </footer>
+</div>
+
+<script>
+// Chuva Matrix
+function rain() {
+  const matrix = document.getElementById('matrix');
+  const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン█▓▒░";
+
+  setInterval(() => {
+    const drop = document.createElement('span');
+    let len = Math.floor(Math.random() * 35) + 12;
+    drop.textContent = Array(len).fill().map(() => chars[Math.floor(Math.random()*chars.length)]).join('');
+
+    drop.style.left = Math.random() * 100 + 'vw';
+    drop.style.animationDuration = (Math.random() * 4 + 5) + 's';
+    drop.style.fontSize = (Math.random() * 16 + 12) + 'px';
+    drop.style.opacity = Math.random() * 0.4 + 0.35;
+
+    matrix.appendChild(drop);
+    setTimeout(() => drop.remove(), 10000);
+  }, 70);
+}
+
+// Entrar no portfólio
+function enter() {
+  document.getElementById('splash').classList.add('hidden');
+  setTimeout(() => {
+    document.getElementById('splash').style.display = 'none';
+    document.getElementById('portfolio').style.display = 'block';
+  }, 1500);
+}
+
+// Inicia a chuva assim que carrega
+rain();
+</script>
+
+</body>
+</html>
